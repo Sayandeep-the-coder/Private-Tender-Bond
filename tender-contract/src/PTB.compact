@@ -1,0 +1,82 @@
+// This file is part of example-private-tender-bond.
+// SPDX-License-Identifier: Apache-2.0
+
+pragma language_version >= 0.20;
+
+import CompactStandardLibrary;
+
+
+// ----------------------------------------------------
+// Private Tender Bond Registry
+// ----------------------------------------------------
+
+
+// ----------------------
+// Public State
+// ----------------------
+
+// Indicates whether the tender is currently open
+export ledger tenderOpen: Bool;
+
+// Stores the selected winner (publicly visible after selection)
+export ledger winner: Address;
+
+
+// ----------------------
+// Private State
+// ----------------------
+
+// Stores shielded bid amounts submitted by companies
+// (Amount is private until explicitly revealed)
+export ledger private bidAmount: Map<Address, Uint>;
+
+
+// ----------------------------------------------------
+// Constructor-like Initialization
+// ----------------------------------------------------
+
+export circuit initializeTender(): [] {
+    tenderOpen = true;
+}
+
+
+// ----------------------------------------------------
+// Submit Tender Bond (Private Bid)
+// ----------------------------------------------------
+// Construction companies submit a shielded bid amount
+// while the tender is open.
+
+export circuit submitBond(amount: Uint): [] {
+
+    assert(tenderOpen == true);
+
+    // Store bid privately
+    bidAmount[caller] = amount;
+}
+
+
+// ----------------------------------------------------
+// Close Tender
+// ----------------------------------------------------
+// Prevent further submissions
+
+export circuit closeTender(): [] {
+
+    assert(tenderOpen == true);
+
+    tenderOpen = false;
+}
+
+
+// ----------------------------------------------------
+// Select Winner
+// ----------------------------------------------------
+// For simplicity, winner is set manually.
+// In real implementations, this could compare bids.
+
+export circuit selectWinner(company: Address): [] {
+
+    assert(tenderOpen == false);
+
+    winner = company;
+}
