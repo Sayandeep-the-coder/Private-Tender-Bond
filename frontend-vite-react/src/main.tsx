@@ -1,16 +1,24 @@
-import { StrictMode, Suspense, lazy } from 'react'
-import { createRoot } from 'react-dom/client'
-import { Loading } from '@/components/loading.tsx'
+import './globals';
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { ChakraProvider } from '@chakra-ui/react';
+import { BrowserRouter } from 'react-router-dom';
+import theme from './theme';
+import App from './App';
+import { WalletProvider } from './context/WalletContext';
+import { TenderProvider } from './context/TenderContext';
+import './index.css';
 
-import './globals.ts'
-import './index.css'
-
-const LazyApp = lazy(() => import('./App'));
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Suspense fallback={<Loading />}>
-      <LazyApp />
-    </Suspense>
-  </StrictMode>,
-)
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <ChakraProvider value={theme}>
+      <WalletProvider>
+        <TenderProvider>
+          <BrowserRouter>
+            <App />
+          </BrowserRouter>
+        </TenderProvider>
+      </WalletProvider>
+    </ChakraProvider>
+  </React.StrictMode>
+);

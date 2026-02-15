@@ -1,14 +1,11 @@
 {
-  "name": "@eddalabs/counter-contract",
+  "name": "@eddalabs/tender-contract",
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "compile": "set COMPACTC_VERSION=0.14.0 && run-compactc compile src/counter.compact src/managed/counter",
-    "compile:voting": "set COMPACTC_VERSION=0.14.0 && run-compactc compile src/voting.compact src/managed/voting",
-    "compile:PTB": "set COMPACTC_VERSION=0.14.0 && run-compactc compile src/PTB.compact src/managed/PTB",
+    "compile": "/home/jitsa/.local/bin/compact compile src/PTB.compact src/managed/PTB",
     "build": "tsc",
-    "deploy": "node dist/deploy.js",
-    "deploy:voting": "node dist/deploy-voting.js"
+    "deploy": "node dist/deploy.js"
   },
   "dependencies": {
     "@midnight-ntwrk/compact-js": "2.4.0",

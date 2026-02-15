@@ -4,7 +4,8 @@
     "paths": {
       "@/*": [
         "./src/*"
-      ]
+      ],
+      "@eddalabs/tender-contract": ["../tender-contract/src/index.ts"]
     },
     
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",

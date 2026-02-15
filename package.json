@@ -6,6 +6,7 @@
   "workspaces": [
     "counter-cli",
     "counter-contract",
+    "tender-contract",
     "frontend-vite-react"
   ],
   "scripts": {

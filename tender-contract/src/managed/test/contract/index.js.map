@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "file": "index.js",
+  "sourceRoot": "../../../../",
+  "sources": ["src/test.compact"],
+  "names": [],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;EAAA;;;;;;;;;;MAMA,AAAA,CAEC;;;;;cAFgB,GAAW;cAAE,GAAW;;;;;;;;;;;;;;;;;;;;;;;;;yCAAxB,GAAW,+BAAE,GAAW;;;;;;;8DAAxB,GAAW,EAAE,GAAW;;;OAExC;;;GACA;EATD;;;;;;;;;;;;;;;;;;;;;;;;;;IAIA;;;;;;;;;;yEAAyC;;;;;;;GAKxC;EAHD,AAAA,IAEC,4BAFgB,GAAW,EAAE,GAAW;IACrC;;;;;;;;;;2HAAkB,GAAC;;;2HAAY,GAAC;;;wEAA/B;;GACJ;;;;;;;;;;;;;;;;IAJD;;;;;uCAAA;;;;;;;;;;;;;;;;4GAAyC;;;;;;uCAAzC;;;;;;;;;;;;4GAAyC;;;;;;;;;;;;;;uCAAzC;;;;;;;;;;;;;;;4GAAyC;;;;;;;;;;;;;;uCAAzC;;;;;;;;;;;;;;;;;4GAAyC;;;;;;;;;KAAA;;;;;;;;;;"
+}

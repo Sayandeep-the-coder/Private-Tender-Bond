@@ -1,18 +1,26 @@
-import { RouterProvider, createRouter } from '@tanstack/react-router';
-import { routeTree } from './routeTree.gen';
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import { Box } from '@chakra-ui/react';
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import ActiveTenders from './pages/ActiveTenders';
+import TenderDetails from './pages/TenderDetails';
+import AdminPanel from './pages/AdminPanel';
 
-// Create a new router instance
-const router = createRouter({ routeTree });
-
-// Register the router instance for type safety
-declare module '@tanstack/react-router' {
-  interface Register {
-    router: typeof router;
-  }
-}
-
-function App() {
-  return <RouterProvider router={router} />;
-}
+const App: React.FC = () => {
+  return (
+    <Box minH="100vh" display="flex" flexDirection="column">
+      <Navbar />
+      <Box flex="1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/tenders" element={<ActiveTenders />} />
+          <Route path="/tender/:id" element={<TenderDetails />} />
+          <Route path="/admin" element={<AdminPanel />} />
+        </Routes>
+      </Box>
+    </Box>
+  );
+};
 
 export default App;

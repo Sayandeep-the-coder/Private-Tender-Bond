@@ -16,10 +16,10 @@ import CompactStandardLibrary;
 // ----------------------
 
 // Indicates whether the tender is currently open
-export ledger tenderOpen: Bool;
+export ledger tenderOpen: Boolean;
 
 // Stores the selected winner (publicly visible after selection)
-export ledger winner: Address;
+export ledger winner: Bytes<32>;
 
 
 // ----------------------
@@ -28,7 +28,7 @@ export ledger winner: Address;
 
 // Stores shielded bid amounts submitted by companies
 // (Amount is private until explicitly revealed)
-export ledger private bidAmount: Map<Address, Uint>;
+export ledger bidAmount: Map<Bytes<32>, Uint<248>>;
 
 
 // ----------------------------------------------------
@@ -46,12 +46,14 @@ export circuit initializeTender(): [] {
 // Construction companies submit a shielded bid amount
 // while the tender is open.
 
-export circuit submitBond(amount: Uint): [] {
+export circuit submitBond(amount: Uint<248>, caller: Bytes<32>): [] {
 
-    assert(tenderOpen == true);
+    assert(tenderOpen == true, "Tender is not open");
 
     // Store bid privately
-    bidAmount[caller] = amount;
+    // WARNING: This discloses the bid amount and bidder on the public ledger!
+    // Current compiler version does not support private ledger state.
+    bidAmount.insert(disclose(caller), disclose(amount));
 }
 
 
@@ -62,7 +64,7 @@ export circuit submitBond(amount: Uint): [] {
 
 export circuit closeTender(): [] {
 
-    assert(tenderOpen == true);
+    assert(tenderOpen == true, "Tender is already closed");
 
     tenderOpen = false;
 }
@@ -74,9 +76,9 @@ export circuit closeTender(): [] {
 // For simplicity, winner is set manually.
 // In real implementations, this could compare bids.
 
-export circuit selectWinner(company: Address): [] {
+export circuit selectWinner(company: Bytes<32>): [] {
 
-    assert(tenderOpen == false);
+    assert(tenderOpen == false, "Tender is still open");
 
-    winner = company;
+    winner = disclose(company);
 }

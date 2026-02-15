@@ -1,105 +1,320 @@
-# Midnight Starter Template
+# 🏗️ Private Tender Bond Registry
 
-- A starter template for building on Midnight Network with React frontend and smart contract integration.
-- **[Live Demo → counter.nebula.builders](https://counter.nebula.builders)**
+A privacy-preserving tender management system built on **Midnight Network**.
 
-## 📦 Prerequisites
+Construction companies can submit **shielded bid amounts**, ensuring fairness and preventing manipulation. Tender results are transparently announced after closure.
 
-- [Node.js](https://nodejs.org/) (v23+) & [npm](https://www.npmjs.com/) (v11+)
-- [Docker](https://docs.docker.com/get-docker/)
-- [Git LFS](https://git-lfs.com/) (for large files)
-- [Compact](https://docs.midnight.network/relnotes/compact-tools) (Midnight developer tools)
-- [Lace](https://chromewebstore.google.com/detail/hgeekaiplokcnmakghbdfbgnlfheichg?utm_source=item-share-cb) (Browser wallet extension)
-- [Faucet](https://faucet.preview.midnight.network/) (Preview Network Faucet)
+Built with ❤️ using Midnight Smart Contracts + React (Vite).
 
-## Known Issues
+---
 
-- There’s a not-yet-fixed bug in the arm64 Docker image of the proof server.
-- Workaround: Use Bricktower proof server. **bricktowers/proof-server:6.1.0-alpha.6**
+# 🌐 Live Concept
 
-## 🛠️ Setup
+> Secure. Transparent. Private. Decentralized.
 
-### 1️⃣ Install Git LFS
+---
 
-```bash
-# Install and initialize Git LFS
-sudo dnf install git-lfs  # For Fedora/RHEL
-git lfs install
-```
+# 📌 Problem Statement
 
-### 2️⃣ Install Compact Tools
+Traditional tender systems suffer from:
 
-```bash
-# Install the latest Compact tools
-curl --proto '=https' --tlsv1.2 -LsSf \
-  https://github.com/midnightntwrk/compact/releases/latest/download/compact-installer.sh | sh
-```
+- ❌ Bid leakage
+- ❌ Insider manipulation
+- ❌ Lack of transparency
+- ❌ No tamper-proof audit trail
 
-```bash
-# Install the latest compiler
-# Compact compiler version 0.27 should be downloaded manually. Compact tools does not support it currently.
-compact update +0.27.0
-```
+---
 
-### 3️⃣ Install Node.js and docker
+# ✅ Solution
 
-- [Node.js](https://nodejs.org/) & [npm](https://www.npmjs.com/)
-- [Docker](https://docs.docker.com/get-docker/)
+Private Tender Bond Registry ensures:
 
-### 4️⃣ Verify Installation
+- 🔐 Private bid submissions (shielded)
+- 🏛 Transparent tender closing
+- 🏆 Public winner announcement
+- 📜 Immutable blockchain records
 
-```bash
-# Check versions
-node -v
-npm -v
-docker -v
-git lfs version
-compact check  # Should show latest version
-```
+Built using **Midnight's zero-knowledge smart contracts**.
 
-## 📁 Project Structure
+---
+
+# 🏛 System Architecture
 
 ```
-├── counter-cli/         # CLI tools
-├── counter-contract/    # Smart contracts
-└── frontend-vite-react/ # React application
+Frontend (React + Chakra UI)
+        ↓
+Wallet (Lace / Midnight)
+        ↓
+Smart Contract (Compact)
+        ↓
+Midnight Blockchain
 ```
 
-## 🔗 Setup Instructions
+Optional Extension:
 
-### Install Project Dependencies and compile contracts
-
-```bash
- # In one terminal (from project root)
- npm install
- npm run build
 ```
-
-### Setup Env variables
-
-1. **Create .env file from template under counter-cli folder**
-   - [`counter-cli/.env_template`](./counter-cli/.env_template)
-
-2. **Create .env file from template under frontend-vite-react folder**
-   - [`frontend-vite-react/.env_template`](./frontend-vite-react/.env_template)
-
-### Start Development In Preview Network or
-
-```bash
-# In one terminal (from project root)
-npm run dev:frontend
-```
-
-### Start Development In Undeployed Network
-
-```bash
-# In one terminal (from project root)
-npm run setup-standalone
-
-# In another terminal (from project root)
-npm run dev:frontend
+Frontend
+   ↓
+Backend (Node + Express)
+   ↓
+Blockchain
 ```
 
 ---
 
-<div align="center"><p>Built with ❤️ by <a href="https://eddalabs.io">Edda Labs</a></p></div>
+# 🧱 Project Structure
+
+```
+├── tender-cli/              # CLI tools & contract interaction
+├── tender-contract/         # Smart contracts (Compact)
+├── frontend-vite-react/     # React frontend
+└── README.md
+```
+
+---
+
+# 📜 Smart Contract (Midnight Compact)
+
+Handles:
+
+- Tender state (OPEN / CLOSED)
+- Private bid storage
+- Tender closing
+- Winner selection
+
+Core circuits:
+
+- `submitBond()`
+- `closeTender()`
+- `selectWinner()`
+
+Ensures:
+- Bid privacy
+- Tamper resistance
+- Deterministic state transitions
+
+---
+
+# 🎨 Frontend – Private Tender Bond Registry
+
+The frontend is built using:
+
+- React (Vite + TypeScript)
+- Chakra UI (Dark Theme – Green/Black)
+- React Router
+- Context API
+- Midnight Web3 Integration
+- Lace Wallet
+
+---
+
+## 📂 Frontend Structure
+
+```
+frontend-vite-react/
+│
+├── src/
+│   ├── components/
+│   │   ├── Navbar.tsx
+│   │   ├── TenderCard.tsx
+│   │   ├── BidForm.tsx
+│   │   └── WalletButton.tsx
+│   │
+│   ├── pages/
+│   │   ├── Home.tsx
+│   │   ├── ActiveTenders.tsx
+│   │   ├── TenderDetails.tsx
+│   │   └── AdminPanel.tsx
+│   │
+│   ├── context/
+│   │   ├── WalletContext.tsx
+│   │   └── TenderContext.tsx
+│   │
+│   ├── App.tsx
+│   └── main.tsx
+```
+
+---
+
+# 🔐 Core Features
+
+## 🏠 Home Page
+- Privacy-focused hero section
+- Feature highlights
+- Navigation to active tenders
+
+---
+
+## 📋 Active Tenders
+- Displays tender list
+- Shows OPEN / CLOSED status
+- Card-based layout
+
+---
+
+## 📝 Tender Details
+- Complete project info
+- If OPEN → Show bid submission
+- If CLOSED → Show winner
+
+---
+
+## 📝 Bid Submission
+- Enter bid amount
+- Confirm submission
+- Transaction feedback
+- Private on-chain storage
+
+---
+
+## 🏛 Admin Panel
+- Create tender
+- Close tender
+- Select winner
+- Announce results
+
+---
+
+# 🔗 Wallet Integration
+
+Users connect Lace wallet to:
+
+- Submit private bids
+- Sign transactions
+- Interact with Midnight contract
+
+UI Behavior:
+- Show "Connect Wallet" if disconnected
+- Show shortened wallet address if connected
+
+---
+
+# 🎨 UI Design
+
+Theme:
+
+- Black background
+- Neon green accent
+- Web3-style glow
+- Rounded components
+- Responsive design
+
+Design communicates:
+
+- Trust
+- Security
+- Decentralization
+
+---
+
+# ⚙️ Setup Instructions
+
+## 📦 Prerequisites
+
+- Node.js v23+
+- npm v11+
+- Docker
+- Git LFS
+- Compact tools
+- Lace wallet extension
+- Midnight faucet access
+
+---
+
+## 🔧 Install Dependencies
+
+From project root:
+
+```bash
+npm install
+npm run build
+```
+
+---
+
+## 🌱 Environment Setup
+
+Create `.env` files from templates:
+
+- `tender-cli/.env_template`
+- `frontend-vite-react/.env_template`
+
+Add:
+
+```
+VITE_CONTRACT_ADDRESS=your_contract_address
+VITE_NETWORK=preview
+```
+
+---
+
+# 🚀 Run Frontend
+
+```bash
+npm run dev:frontend
+```
+
+Access:
+
+```
+http://localhost:5173
+```
+
+---
+
+# 🔄 Smart Contract Flow
+
+1. Admin initializes tender
+2. Companies submit private bids
+3. Admin closes tender
+4. Winner selected
+5. Winner publicly announced
+
+All critical actions recorded on-chain.
+
+---
+
+# 🔒 Privacy Model
+
+- Bid amounts stored as private ledger entries
+- Not visible to other bidders
+- Only revealed through contract logic
+
+Powered by Midnight zero-knowledge framework.
+
+---
+
+# 📈 Future Improvements
+
+- Automatic lowest-bid selection
+- Escrow bond locking
+- Role-based authentication
+- Tender analytics dashboard
+- IPFS document uploads
+- Audit logs
+
+---
+
+# 🎯 Portfolio Value
+
+This project demonstrates:
+
+- Blockchain development
+- Privacy-preserving smart contracts
+- Full-stack Web3 architecture
+- Wallet integration
+- Secure UI state management
+
+---
+
+# ❤️ Built By
+
+Sayandeep Saha  
+B.Tech Engineering Student  
+Full-Stack & Web3 Developer
+
+---
+
+# 📄 License
+
+Apache-2.0

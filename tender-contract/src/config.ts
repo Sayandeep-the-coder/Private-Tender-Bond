@@ -10,4 +10,3 @@ export class LogicTestingConfig implements Config {
   constructor() {}
 }
 
-
